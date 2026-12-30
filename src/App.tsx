@@ -1,4 +1,5 @@
 import { LanguageSwitcher } from './components/LanguageSwitcher.tsx'
+import { ShipmentList } from './components/ShipmentList.tsx'
 import { useI18n } from './i18n/useI18n.ts'
 
 export function App() {
@@ -15,6 +16,7 @@ export function App() {
         </div>
         <LanguageSwitcher />
       </div>
+      <ShipmentList />
     </main>
   )
 }
