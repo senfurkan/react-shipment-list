@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. The default palette is removed, so that only these colors can
+ * be used. Contrast ratios against `surface` (white) are noted for the colors
+ * that carry meaning.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  /* Neutrals */
+  --color-page: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-line: #dde1e6; /* Decorative only: card borders and dividers. */
+  --color-control: #7b828d; /* Input borders and icons: 3.87:1. */
+  --color-ink: #1b2330; /* Normal text: 15.79:1. */
+  --color-ink-muted: #525a66; /* Hints and secondary text: 6.97:1. */
+
+  /* Accent: main action, focus and selection only. */
+  --color-accent: #1d4ed8; /* 6.70:1; white text on it: 6.70:1. */
+  --color-accent-hover: #1e40af;
+  --color-accent-subtle: #eef3fe;
+
+  /* Errors only. */
+  --color-danger: #b42318; /* 6.57:1. */
+  --color-danger-subtle: #fef3f2;
+
+  /* Success message only. */
+  --color-success: #15803d; /* Border: 5.02:1. */
+  --color-success-ink: #166534;
+  --color-success-subtle: #f0fdf4;
+
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility color-transition {
+  transition-property: color, background-color, border-color;
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility card {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
